@@ -185,6 +185,36 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const auth = getAuth(app);
+  window.account = function () {
+page('حسابي', <input id="email" type="email" placeholder="البريد الإلكتروني"> <input id="password" type="password" placeholder="كلمة المرور"> <button onclick="register()">إنشاء حساب</button> <button onclick="login()">تسجيل الدخول</button> <button onclick="logout()">تسجيل الخروج</button>);
+};
+
+window.register = async function () {
+try {
+await createUserWithEmailAndPassword(auth, document.getElementById('email').value, document.getElementById('password').value);
+alert('تم إنشاء الحساب');
+} catch(e) {
+alert(e.code);
+}
+};
+
+window.login = async function () {
+try {
+await signInWithEmailAndPassword(auth, document.getElementById('email').value, document.getElementById('password').value);
+alert('تم تسجيل الدخول');
+} catch(e) {
+alert(e.code);
+}
+};
+
+window.logout = async function () {
+await signOut(auth);
+alert('تم تسجيل الخروج');
+};
 </script>
 </body>
+
 </html>
