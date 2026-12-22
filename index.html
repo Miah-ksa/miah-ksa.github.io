@@ -172,5 +172,19 @@ document.getElementById('result').textContent =
 'يومياً: ' + Math.ceil(m/d) + ' بنك كمي و ' + Math.ceil(v/d) + ' سؤال لفظي';
 }
 </script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBc0H0izcE4_6xh-yjsvn81S-2tvEzE70A",
+  authDomain: "miah-9e778.firebaseapp.com",
+  projectId: "miah-9e778",
+  storageBucket: "miah-9e778.firebasestorage.app",
+  messagingSenderId: "587251388815",
+  appId: "1:587251388815:web:b59aa9e56f237d96907bfa"
+};
+
+const app = initializeApp(firebaseConfig);
+</script>
 </body>
 </html>
