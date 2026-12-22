@@ -6,84 +6,166 @@
 <title>مِئَة | MIAH</title>
 <style>
 *{box-sizing:border-box}
-body{background:#101114;color:white;font-family:Arial;margin:0;padding:24px}
-main{max-width:600px;margin:auto}
-header{text-align:center;padding:35px 0}
-h1{color:#d4b77c;font-size:65px;margin:0}
+body{
+margin:0;
+background:#101114;
+color:white;
+font-family:Arial,sans-serif;
+padding-bottom:100px;
+}
+header{
+text-align:center;
+padding:35px 15px;
+}
+h1{color:#d4b77c;font-size:40px}
 p{color:#aaa;line-height:1.8}
-button{background:#202126;color:#d4b77c;border:1px solid #504633;border-radius:16px;padding:20px;font-size:18px;width:100%;margin:6px 0;cursor:pointer}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-section{background:#191a1e;border-radius:20px;padding:22px;margin-top:20px}
-small{color:#d4b77c}
+main{max-width:900px;margin:auto;padding:20px}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+button{
+background:#1c1d22;
+color:#d4b77c;
+border:1px solid #665638;
+border-radius:18px;
+padding:22px 10px;
+font-size:17px;
+cursor:pointer;
+}
+button:hover{background:#30291e}
+.card{
+background:#1c1d22;
+border:1px solid #665638;
+border-radius:20px;
+padding:22px;
+margin-bottom:20px;
+}
+nav{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:center;
+background:#18191d;
+padding:10px 4px;
+gap:5px;
+}
+nav button{
+flex:1;
+max-width:160px;
+font-size:12px;
+padding:14px 3px;
+}
+input{
+width:100%;
+padding:14px;
+margin:8px 0;
+border:1px solid #665638;
+border-radius:10px;
+background:#101114;
+color:white;
+}
+h2,h3{color:#d4b77c}
 </style>
 </head>
 <body>
-<main>
 <header>
-<h1>مِئَة</h1>
-<small>M I A H</small>
-<p>طموحك يستحق المئة</p>
+<h1>مِئَة | MIAH</h1>
+<p>لا تذاكر أكثر، ذاكر بذكاء.</p>
 </header>
-<h2>رحلتك نحو التفوق</h2>
-<div class="grid">
-<button onclick="start('math')">القسم الكمي</button>
-<button onclick="start('verbal')">القسم اللفظي</button>
+
+<main id="app">
+<div class="card">
+<h2>رحلتك نحو المئة</h2>
+<p>ابدأ تدريبك وحقق هدفك</p>
+<h1>100%</h1>
 </div>
-<section id="quiz">
-<h3>ابدأ تدريبك اليوم</h3>
-<p>اختر القسم الذي تريد التدرب عليه.</p>
-</section>
-<section>
-<h3>إحصائياتك</h3>
-<p id="score"></p>
-</section>
+<div class="grid">
+<button onclick="banks('math')">📐 التدريب الكمي</button>
+<button onclick="banks('verbal')">📚 التدريب اللفظي</button>
+<button onclick="pending('محاكي الاختبار')">⏱ محاكي الاختبار</button>
+<button onclick="planner()">📅 جدول مذاكرتي</button>
+<button onclick="pending('المساعد الذكي')">✦ مساعد MIAH AI</button>
+<button onclick="pending('دفتر الأخطاء')">📝 دفتر أخطائي</button>
+<button onclick="board()">✏ السبورة الإلكترونية</button>
+<button onclick="tables()">✖ جدول الضرب والقسمة</button>
+<button onclick="pending('الأسئلة المتشابهة')">الأسئلة المتشابهة</button>
+<button onclick="pending('الشكاوى والاقتراحات')">الشكاوى والاقتراحات</button>
+</div>
 </main>
+
+<nav>
+<button onclick="location.reload()">الرئيسية</button>
+<button onclick="allBanks()">البنوك</button>
+<button onclick="planner()">الجداول</button>
+<button onclick="pending('بصمة قدراتك')">مستواي</button>
+<button onclick="account()">حسابي</button>
+</nav>
+
 <script>
-const bank={
-math:[
-["إذا كان ٢س + ٦ = ١٦، فما قيمة س؟",["٣","٥","٧","٨"],1,"نطرح ٦ ثم نقسم على ٢."],
-["ما مساحة مربع طول ضلعه ٦؟",["١٢","٢٤","٣٦","٤٨"],2,"المساحة = الضلع × الضلع."],
-["كم يساوي ٢٠٪ من ١٥٠؟",["٢٠","٣٠","٤٠","٥٠"],1,"١٥٠ × ٠٫٢ = ٣٠."]
-],
-verbal:[
-["قلم : كتابة",["فرشاة : رسم","كتاب : ورق","باب : منزل","شمس : ضوء"],0,"العلاقة بين الأداة واستخدامها."],
-["ما مرادف كلمة شاسع؟",["ضيق","واسع","قريب","قصير"],1,"شاسع تعني واسع."],
-["ما ضد كلمة الشجاعة؟",["القوة","الصبر","الجبن","الكرم"],2,"الجبن عكس الشجاعة."]
-]};
-let type="math",i=0,locked=false;
-let total=Number(localStorage.getItem("total")||0);
-let correct=Number(localStorage.getItem("correct")||0);
-function stats(){
-document.getElementById("score").textContent="الإجابات الصحيحة: "+correct+" من "+total;
+const app=document.getElementById('app');
+
+function page(title,content){
+app.innerHTML='<div class="card"><h2>'+title+'</h2>'+content+'</div><button onclick="location.reload()">العودة للرئيسية</button>';
 }
-function start(t){type=t;i=0;show()}
-function show(){
-locked=false;
-let q=bank[type][i];
-document.getElementById("quiz").innerHTML=
-"<small>السؤال "+(i+1)+" من "+bank[type].length+"</small><h3>"+q[0]+"</h3>"+
-q[1].map((a,n)=>`<button onclick="answer(${n},this)">${a}</button>`).join("")+
-'<p id="result"></p>';
+
+function allBanks(){
+page('البنوك التدريبية',`
+<div class="grid">
+<button onclick="banks('math')">الكمي</button>
+<button onclick="banks('verbal')">اللفظي</button>
+</div>`);
 }
-function answer(n,b){
-if(locked)return;
-locked=true;
-let q=bank[type][i];
-total++;
-if(n===q[2])correct++;
-localStorage.setItem("total",total);
-localStorage.setItem("correct",correct);
-b.style.borderColor=n===q[2]?"#35c98a":"#ef5555";
-document.getElementById("result").textContent=(n===q[2]?"إجابة صحيحة! ":"إجابة خاطئة. الصحيح: "+q[1][q[2]]+". ")+q[3];
-document.getElementById("quiz").insertAdjacentHTML("beforeend",'<button onclick="next()">التالي</button>');
-stats();
+
+function banks(type){
+if(type==='math'){
+page('التدريب الكمي',`
+<div class="grid">
+<button onclick="pending('الأقسام الحمراء')">الأقسام الحمراء</button>
+<button onclick="pending('زبدة المنصف')">زبدة المنصف</button>
+</div>`);
+}else{
+page('التدريب اللفظي',`
+<div class="grid">
+<button onclick="sections()">أقسام إيهاب</button>
+<button onclick="pending('الكراش كورس')">الأكثر تكرارًا</button>
+</div>`);
 }
-function next(){
-i++;
-if(i<bank[type].length)show();
-else document.getElementById("quiz").innerHTML="<h3>أحسنت! انتهى التدريب.</h3>";
 }
-stats();
-</script>
-</body>
-</html>
+
+function sections(){
+let html='<div class="grid">';
+for(let i=1;i<=306;i++){
+html+='<button onclick="pending(\'القسم '+i+'\')">القسم '+i+'</button>';
+}
+page('أقسام إيهاب',html+'</div>');
+}
+
+function pending(name){
+page(name,'<p>هذا القسم قيد التجهيز.</p>');
+}
+
+function planner(){
+page('جدول مذاكرتي',`
+<label>عدد الأيام المتبقية</label>
+<input id="days" type="number" min="1" value="10">
+<label>عدد البنوك الكمية</label>
+<input id="math" type="number" min="0" value="30">
+<label>عدد الأسئلة اللفظية</label>
+<input id="verbal" type="number" min="0" value="374">
+<button onclick="calculate()">إنشاء الجدول</button>
+<div id="result"></div>`);
+}
+
+function calculate(){
+let d=Number(document.getElementById('days').value);
+let m=Number(document.getElementById('math').value);
+let v=Number(document.getElementById('verbal').value);
+if(!Number.isInteger(d)||d<1||m<0||v<0){
+document.getElementById('result').textContent='أدخل أعدادًا صحيحة';
+return;
+}
+document.
