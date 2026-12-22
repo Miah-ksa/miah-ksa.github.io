@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مِئَة | MIAH</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101114;color:white;font-family:Arial;margin:0;padding:24px}
+main{max-width:600px;margin:auto}
+header{text-align:center;padding:35px 0}
+h1{color:#d4b77c;font-size:65px;margin:0}
+p{color:#aaa;line-height:1.8}
+button{background:#202126;color:#d4b77c;border:1px solid #504633;border-radius:16px;padding:20px;font-size:18px;width:100%;margin:6px 0;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+section{background:#191a1e;border-radius:20px;padding:22px;margin-top:20px}
+small{color:#d4b77c}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>مِئَة</h1>
+<small>M I A H</small>
+<p>طموحك يستحق المئة</p>
+</header>
+<h2>رحلتك نحو التفوق</h2>
+<div class="grid">
+<button onclick="start('math')">القسم الكمي</button>
+<button onclick="start('verbal')">القسم اللفظي</button>
+</div>
+<section id="quiz">
+<h3>ابدأ تدريبك اليوم</h3>
+<p>اختر القسم الذي تريد التدرب عليه.</p>
+</section>
+<section>
+<h3>إحصائياتك</h3>
+<p id="score"></p>
+</section>
+</main>
+<script>
+const bank={
+math:[
+["إذا كان ٢س + ٦ = ١٦، فما قيمة س؟",["٣","٥","٧","٨"],1,"نطرح ٦ ثم نقسم على ٢."],
+["ما مساحة مربع طول ضلعه ٦؟",["١٢","٢٤","٣٦","٤٨"],2,"المساحة = الضلع × الضلع."],
+["كم يساوي ٢٠٪ من ١٥٠؟",["٢٠","٣٠","٤٠","٥٠"],1,"١٥٠ × ٠٫٢ = ٣٠."]
+],
+verbal:[
+["قلم : كتابة",["فرشاة : رسم","كتاب : ورق","باب : منزل","شمس : ضوء"],0,"العلاقة بين الأداة واستخدامها."],
+["ما مرادف كلمة شاسع؟",["ضيق","واسع","قريب","قصير"],1,"شاسع تعني واسع."],
+["ما ضد كلمة الشجاعة؟",["القوة","الصبر","الجبن","الكرم"],2,"الجبن عكس الشجاعة."]
+]};
+let type="math",i=0,locked=false;
+let total=Number(localStorage.getItem("total")||0);
+let correct=Number(localStorage.getItem("correct")||0);
+function stats(){
+document.getElementById("score").textContent="الإجابات الصحيحة: "+correct+" من "+total;
+}
+function start(t){type=t;i=0;show()}
+function show(){
+locked=false;
+let q=bank[type][i];
+document.getElementById("quiz").innerHTML=
+"<small>السؤال "+(i+1)+" من "+bank[type].length+"</small><h3>"+q[0]+"</h3>"+
+q[1].map((a,n)=>`<button onclick="answer(${n},this)">${a}</button>`).join("")+
+'<p id="result"></p>';
+}
+function answer(n,b){
+if(locked)return;
+locked=true;
+let q=bank[type][i];
+total++;
+if(n===q[2])correct++;
+localStorage.setItem("total",total);
+localStorage.setItem("correct",correct);
+b.style.borderColor=n===q[2]?"#35c98a":"#ef5555";
+document.getElementById("result").textContent=(n===q[2]?"إجابة صحيحة! ":"إجابة خاطئة. الصحيح: "+q[1][q[2]]+". ")+q[3];
+document.getElementById("quiz").insertAdjacentHTML("beforeend",'<button onclick="next()">التالي</button>');
+stats();
+}
+function next(){
+i++;
+if(i<bank[type].length)show();
+else document.getElementById("quiz").innerHTML="<h3>أحسنت! انتهى التدريب.</h3>";
+}
+stats();
+</script>
+</body>
+</html>
