@@ -202,14 +202,17 @@ alert(e.code);
 };
 
 window.login = async function () {
-try {
-await signInWithEmailAndPassword(auth, document.getElementById('email').value, document.getElementById('password').value);
-alert('تم تسجيل الدخول');
-} catch(e) {
-alert(e.code);
-}
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      document.getElementById('email').value.trim(),
+      document.getElementById('password').value
+    );
+    location.reload();
+  } catch(e) {
+    alert(e.message);
+  }
 };
-
 window.logout = async function () {
 await signOut(auth);
 alert('تم تسجيل الخروج');
