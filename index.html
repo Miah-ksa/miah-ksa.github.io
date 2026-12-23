@@ -173,7 +173,7 @@ document.getElementById('result').textContent =
 }
 </script>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBc0H0izcE4_6xh-yjsvn81S-2tvEzE70A",
@@ -185,7 +185,7 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
 const auth = getAuth(app);
   window.account = function () {
