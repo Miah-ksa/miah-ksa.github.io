@@ -189,8 +189,8 @@ const app = initializeApp(firebaseConfig);
 
 const auth = getAuth(app);
   window.account = function () {
-page('حسابي', <input id="email" type="email" placeholder="البريد الإلكتروني"> <input id="password" type="password" placeholder="كلمة المرور"> <button onclick="register()">إنشاء حساب</button> <button onclick="login()">تسجيل الدخول</button> <button onclick="logout()">تسجيل الخروج</button>);
-};
+page('حسابي', '<input id="email" type="email" placeholder="البريد الإلكتروني"><input id="password" type="password" placeholder="كلمة المرور"><button onclick="register()">إنشاء حساب</button><button onclick="login()">تسجيل الدخول</button><button onclick="logout()">تسجيل الخروج</button>');
+};};
 
 window.register = async function () {
 try {
