@@ -214,6 +214,18 @@ window.logout = async function () {
 await signOut(auth);
 alert('تم تسجيل الخروج');
 };
+const home = document.getElementById('app').innerHTML;
+
+auth.onAuthStateChanged(user => {
+  document.querySelector('nav').style.display =
+    user ? 'flex' : 'none';
+
+  if (user) {
+    document.getElementById('app').innerHTML = home;
+  } else {
+    window.account();
+  }
+});
 </script>
 </body>
 
